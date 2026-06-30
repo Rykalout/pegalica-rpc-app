@@ -1,0 +1,24 @@
+[package]
+name = "pegalica-rpc-app"
+version = "0.1.0"
+description = "Pont WebSocket local → Discord Rich Presence pour Pegalica"
+authors = ["RKL"]
+edition = "2021"
+
+[lib]
+name = "pegalica_rpc_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+discord-rich-presence = "0.2"
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "sync"] }
+tokio-tungstenite = "0.24"
+tungstenite = "0.24"
